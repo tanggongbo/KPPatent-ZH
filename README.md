@@ -31,20 +31,11 @@ This folder holds the scripts required to run and replicate the experiments:
 
 ## License & Data Compliance
 
-This repository employs a dual-licensing framework to cover both software code and processed datasets:
-
-1. **Source Code**:
-   All source code, scripts, and model pipelines in this repository are licensed under the [MIT License](LICENSE).
-
-2. **Dataset & Artifacts**:
-   All datasets and model outputs (located in the `data/` directory and the datasets permanently archived on Zenodo at [DOI: 10.5281/zenodo.22702877](https://zenodo.org/records/22702877)) are licensed under the **[Creative Commons Attribution 4.0 International (CC BY 4.0)](data/DATA_LICENSE)** license.
-
-3. **Data Source, Transformation, and Legal Compliance**:
-   - **Original Data Source**: The raw materials originate from the [Patent Search and Analysis System of the China National Intellectual Property Administration (CNIPA)](https://pss-system.cponline.cnipa.gov.cn/notice). The intellectual property rights of the raw data belong to CNIPA.
-   - **Data Transformation & Redistribution**: In strict compliance with CNIPA's copyright terms (which prohibit commercial reproduction in original form and layout), this dataset does **not** redistribute verbatim documents or original-format mirrors:
-     - **Patent Texts**: Raw patent texts have been cleaned, filtered, and restructured into processed analytical schemas.
-     - **Examiner Search-Report Information**: All original narrative texts, official document layouts, and correspondence have been excluded. Only abstract structured mappings—specifically, the patent ID and its associated keyphrase list—are retained and merged into standardized entries.
-   - **Usage & Disclaimer**: This dataset is provided for academic research and educational purposes. Users must give appropriate credit to the original authors and adhere to the source provider's terms of use.
+- **Patent text fields.** The title, abstract, and claims segments used as model inputs are original patent text extracted from the source files and converted into plain-text fields; their content is not modified. The terms of the CNIPA platform ([https://pss-system.cponline.cnipa.gov.cn/notice](https://pss-system.cponline.cnipa.gov.cn/notice)) state that commercial reproduction in the original form is not allowed, and they do not explicitly grant the right to redistribute the content. To remain consistent with these terms, this part is released only for non-commercial academic research and reproducibility, under the CC BY-NC 4.0 license, and users must also comply with the CNIPA terms of use.
+- **Reference keyphrases and patent identifiers.** From the examiner search reports we only extract the keyphrase lists and the patent identifiers; no other content of the reports is redistributed. The keyphrases are filtered, tokenized, deduplicated, and merged with the other fields of the dataset, and are released as derived annotations under the CC BY 4.0 license.
+- **Code and model configurations.** Source code for LLM fine-tuning, inference, and the evaluation metrics (SemF1, F1@K, and F1@M), together with the model and inference configurations required to reproduce the experiments, are released under the MIT license.
+- **Experimental outputs.** Model prediction outputs and evaluation results supporting the tables and analyses in this paper are released under the CC BY 4.0 license.
+- **Usage & Disclaimer**: The underlying patent records originate from the Patent Search and Analysis System of the China National Intellectual Property Administration (CNIPA), whose terms permit non-commercial use and do not allow commercial reproduction in the original form. We do not mirror the raw files of the portal. Because the source terms do not explicitly address the redistribution of extracted text, we restrict the release of the patent text fields to non-commercial academic use, and we do not claim that this redistribution is unrestricted. Researchers who need unmodified CNIPA records should obtain them directly from the official CNIPA platform in accordance with its terms of use. 
 
 
 ## 🙏 Acknowledgements
